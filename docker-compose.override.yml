@@ -1,0 +1,14 @@
+services:
+  jaeger:
+    container_name: "jaeger-container"
+    ports:
+      - 16686:16686 # UI
+      - 4317:4317   # OTLP gRPC
+      - 4318:4318   # OTLP HTTP
+  zipkin:
+    container_name: "zipkin-container"
+    ports:
+      - 9411:9411 # UI ve Zipkin API
+  otel-collector:
+    ports:
+      - 14317:4317 # OTLP gRPC

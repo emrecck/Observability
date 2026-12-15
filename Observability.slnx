@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/InstrumentationsExamples/">
+    <Project Path="InstrumentationsExamples/Observability.Order.API/Observability.Order.API.csproj" Id="17d9cd0b-f49d-443d-acac-23c9d573c3ef" />
+  </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
+  <Project Path="Observability.ConsoleApp/Observability.ConsoleApp.csproj" />
+</Solution>

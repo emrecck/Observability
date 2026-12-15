@@ -1,0 +1,11 @@
+@Observability.Order.API_HostAddress = http://localhost:5219
+
+GET {{Observability.Order.API_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Observability.Order.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
