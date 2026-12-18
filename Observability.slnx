@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/InstrumentationsExamples/">
     <Project Path="InstrumentationsExamples/Observability.Order.API/Observability.Order.API.csproj" Id="17d9cd0b-f49d-443d-acac-23c9d573c3ef" />
+    <Project Path="InstrumentationsExamples/Observability.Payment.API/Observability.Payment.API.csproj" Id="eb72551a-1426-4b05-b0e1-2cfbdc7fdc79" />
+    <Project Path="InstrumentationsExamples/Observability.Shared/Observability.Shared.csproj" Id="767338a2-4df5-4ef9-8a6d-b8d93a52161d" />
+    <Project Path="InstrumentationsExamples/Observability.Stock.API/Observability.Stock.API.csproj" Id="c4c79e4d-f98e-4445-a62d-7b76d4927ae6" />
   </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />

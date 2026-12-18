@@ -3,13 +3,17 @@ services:
     image: jaegertracing/all-in-one:latest
   zipkin:
     image: openzipkin/zipkin:latest
+  redis:
+    image: redis:latest
+  rabbitmq:
+    image: rabbitmq:management
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.111.0
     command: ["--config=/etc/otelcol-contrib/config.yaml"]
     volumes:
       - ./otel-collector-config.yml:/etc/otelcol-contrib/config.yaml:ro
     depends_on:
-      - jeager
+      - jaeger
       - zipkin
   # observability.consoleapp:
   #   image: ${DOCKER_REGISTRY-}observabilityconsoleapp

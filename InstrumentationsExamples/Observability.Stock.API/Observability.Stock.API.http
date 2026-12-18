@@ -1,0 +1,19 @@
+@Observability.Stock.API_HostAddress = http://localhost:5192
+
+GET {{Observability.Stock.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{Observability.Stock.API_HostAddress}}/api/stocks/check-and-payment-process
+Content-Type: application/json
+{
+  "orderCode": "ORD-001",
+  "orderItems": [
+    {
+      "productId": 2,
+      "count": 60,
+      "price": 100
+    }
+  ]
+}

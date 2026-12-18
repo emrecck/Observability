@@ -9,6 +9,15 @@ services:
     container_name: "zipkin-container"
     ports:
       - 9411:9411 # UI ve Zipkin API
+  redis:
+    container_name: "redis-container"
+    ports:
+      - 6379:6379 # Redis
+  rabbitmq:
+    container_name: "rabbitmq-container"
+    ports:
+      - 15672:15672 # Management UI
+      - 5672:5672   # AMQP
   otel-collector:
     ports:
       - 14317:4317 # OTLP gRPC
