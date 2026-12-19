@@ -2,13 +2,17 @@ using MassTransit;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Caching.StackExchangeRedis;
+using Observability.Logging;
 using Observability.Order.API.Models;
 using Observability.Order.API.Orders;
 using Observability.Order.API.Services;
+using Observability.Shared.Extensions;
 using Observability.Shared.OpenTelemetry;
+using Serilog;
 using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSerilog(Observability.Logging.Logging.ConfigureLogging);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
@@ -92,11 +96,6 @@ builder.Services.AddMassTransit(cfg =>
 
 var app = builder.Build();
 
-if (string.IsNullOrWhiteSpace(applicationInsightsConnectionString))
-{
-    app.Logger.LogWarning("Application Insights devre dışı: APPLICATIONINSIGHTS_CONNECTION_STRING yapılandırılmamış.");
-}
-
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -104,11 +103,15 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseMiddleware<OpenTelemetryTraceIdMiddleware>();
+
+app.UseMiddleware<RequestResponseActivityMiddleware>();
+
+app.UseExceptionMiddleware();
+
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
-
-app.UseMiddleware<RequestResponseActivityMiddleware>();
 
 app.MapControllers();
 

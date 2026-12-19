@@ -21,6 +21,16 @@ namespace Observability.Shared.DTOs
             return new ResponseDto<T> { StatusCode = 200 };
         }
 
+        public static ResponseDto<T> Fail(string errors)
+        {
+            return new ResponseDto<T> { StatusCode = 500, Errors = [errors] };
+        }
+
+        public static ResponseDto<T> Fail(List<string> errors)
+        {
+            return new ResponseDto<T> { StatusCode = 500, Errors = errors };
+        }
+
         public static ResponseDto<T> Fail(int statusCode, List<string> errors)
         {
             return new ResponseDto<T> { StatusCode = statusCode, Errors = errors };

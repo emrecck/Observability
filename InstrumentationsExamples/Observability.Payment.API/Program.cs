@@ -1,3 +1,5 @@
+using Observability.Logging;
+using Observability.Shared.Extensions;
 using Observability.Shared.OpenTelemetry;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,7 +18,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseMiddleware<OpenTelemetryTraceIdMiddleware>();
+
 app.UseMiddleware<RequestResponseActivityMiddleware>();
+
+app.UseExceptionMiddleware();
 
 app.UseHttpsRedirection();
 
@@ -24,4 +30,4 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+await app.RunAsync();

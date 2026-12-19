@@ -5,6 +5,9 @@
     <Project Path="InstrumentationsExamples/Observability.Shared/Observability.Shared.csproj" Id="767338a2-4df5-4ef9-8a6d-b8d93a52161d" />
     <Project Path="InstrumentationsExamples/Observability.Stock.API/Observability.Stock.API.csproj" Id="c4c79e4d-f98e-4445-a62d-7b76d4927ae6" />
   </Folder>
+  <Folder Name="/LogingExample/">
+    <Project Path="LogingExample/Observability.Logging/Observability.Logging.csproj" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>

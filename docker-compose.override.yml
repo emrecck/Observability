@@ -18,6 +18,29 @@ services:
     ports:
       - 15672:15672 # Management UI
       - 5672:5672   # AMQP
+  elasticsearch:
+    container_name: "elasticsearch-container"
+    ports:
+      - 9200:9200 # Elasticsearch REST API
+      - 9300:9300 # Elasticsearch Transport
+    environment:
+      - discovery.type=single-node  # Elasticsearch'i tek düğümlü modda çalıştırmak için gerekli
+      - xpack.security.enabled=false  # Elasticsearch güvenliğini devre dışı bırakmak için gerekli (SSL kullanılmayacak)
+      - ELASTIC_PASSWORD=123456aA*  # Elasticsearch şifresi (gerekirse)
+      - ELASTIC_USERNAME=elastic  # Elasticsearch kullanıcı adı (gerekirse)
+    volumes:
+      - elastic_db:/usr/share/elasticsearch/data  # Elasticsearch verilerini kalıcı hale getirmek için bir volume
+  kibana:
+    container_name: "kibana-container"
+    ports:
+      - 5601:5601 # Kibana UI
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200  # Kibana'nın Elasticsearch'e bağlanabilmesi için gerekli
+    depends_on:
+      - elasticsearch
   otel-collector:
     ports:
       - 14317:4317 # OTLP gRPC
+
+volumes:
+  elastic_db:
