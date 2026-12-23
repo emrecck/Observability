@@ -1,0 +1,11 @@
+@Observability.MetricAPI_HostAddress = http://localhost:5250
+
+GET {{Observability.MetricAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Observability.MetricAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

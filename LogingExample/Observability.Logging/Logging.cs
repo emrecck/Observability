@@ -1,13 +1,30 @@
 ﻿using Elasticsearch.Net;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using OpenTelemetry.Logs;
+using OpenTelemetry.Resources;
 using Serilog;
 using Serilog.Exceptions;
 using Serilog.Sinks.Elasticsearch;
 
 namespace Observability.Logging
 {
-    public class Logging
+    public static class Logging
     {
+        public static void AddOpenTelemetryLogExtension(this WebApplicationBuilder builder)
+        {
+            builder.Logging.AddOpenTelemetry(cfg =>
+            {
+                var serviceName = builder.Configuration.GetSection("OpenTelemetrySettings:ServiceName").Value;
+                var serviceVersion = builder.Configuration.GetSection("OpenTelemetrySettings:ServiceVersion").Value;
+
+                cfg.SetResourceBuilder(ResourceBuilder.CreateDefault()
+                    .AddService(serviceName, serviceVersion: serviceVersion));
+                cfg.AddOtlpExporter();
+
+            });
+        }
         public static Action<HostBuilderContext, LoggerConfiguration> ConfigureLogging => (context, config) =>
         {
             var environment = context.HostingEnvironment;

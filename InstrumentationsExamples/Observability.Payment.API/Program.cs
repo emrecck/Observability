@@ -3,6 +3,7 @@ using Observability.Shared.Extensions;
 using Observability.Shared.OpenTelemetry;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.AddOpenTelemetryLogExtension();
 
 // Add services to the container.
 

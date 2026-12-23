@@ -7,8 +7,7 @@ using Observability.Stock.API.ExternalServices;
 using Observability.Stock.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
+builder.AddOpenTelemetryLogExtension();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

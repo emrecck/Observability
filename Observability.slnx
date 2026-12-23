@@ -8,6 +8,9 @@
   <Folder Name="/LogingExample/">
     <Project Path="LogingExample/Observability.Logging/Observability.Logging.csproj" />
   </Folder>
+  <Folder Name="/MetricExample/">
+    <Project Path="MetricExample/Observability.MetricAPI/Observability.MetricAPI.csproj" Id="65732b7f-d18d-42ad-88eb-1f1b1837d7e4" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>

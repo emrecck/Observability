@@ -1,0 +1,38 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        # endpoint: 0.0.0.0:4317
+
+processors:
+  batch:
+
+exporters:
+  # zipkin:
+  #   endpoint: http://zipkin:9411/api/v2/spans
+  # otlp/jaeger:
+  #   endpoint: jaeger:4317
+  #   tls:
+  #     insecure: true
+  otlp:
+    endpoint: https://otlp.eu01.nr-data.net:4318
+    headers:
+      api-key: "eu01x417bec5cdb5c539674d163634e02913NRAL"
+extensions:
+  health_check:
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlp]

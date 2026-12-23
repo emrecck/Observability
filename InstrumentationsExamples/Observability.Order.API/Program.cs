@@ -12,7 +12,8 @@ using Serilog;
 using StackExchange.Redis;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Host.UseSerilog(Observability.Logging.Logging.ConfigureLogging);
+//builder.Host.UseSerilog(Logging.ConfigureLogging);
+builder.AddOpenTelemetryLogExtension();
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
