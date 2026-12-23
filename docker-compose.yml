@@ -1,20 +1,22 @@
 services:
-  jaeger:
-    image: jaegertracing/all-in-one:latest
-  zipkin:
-    image: openzipkin/zipkin:latest
+  # jaeger:
+  #   image: jaegertracing/all-in-one:latest
+  # zipkin:
+  #   image: openzipkin/zipkin:latest
   redis:
     image: redis:latest
   rabbitmq:
     image: rabbitmq:management
+  # elasticsearch:
+  #   image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+  # kibana:
+  #   image: docker.elastic.co/kibana/kibana:8.17.0
   otel-collector:
     image: otel/opentelemetry-collector-contrib:0.111.0
     command: ["--config=/etc/otelcol-contrib/config.yaml"]
-    volumes:
-      - ./otel-collector-config.yml:/etc/otelcol-contrib/config.yaml:ro
-    depends_on:
-      - jaeger
-      - zipkin
+    # depends_on:
+    #   - jaeger
+    #   - zipkin
   # observability.consoleapp:
   #   image: ${DOCKER_REGISTRY-}observabilityconsoleapp
   #   build:

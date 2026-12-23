@@ -26,7 +26,13 @@ namespace Observability.Shared.OpenTelemetry
                 cfg.AddAspNetCoreInstrumentation(options =>                                         // Request-response trace
                 {
                     options.Filter = context => context.Request.Path.StartsWithSegments("/api", StringComparison.InvariantCultureIgnoreCase);
-                    options.RecordException = true;
+                    //options.RecordException = true;
+                    //options.EnrichWithException = (activity, exception) =>
+                    //{
+                    //    activity.SetTag("exception.type", exception.GetType().FullName);
+                    //    activity.SetTag("exception.message", exception.Message);
+                    //    activity.SetTag("exception.stacktrace", exception.StackTrace);
+                    //};
                 });
                 cfg.AddEntityFrameworkCoreInstrumentation(efconfigure =>
                 {
@@ -38,6 +44,13 @@ namespace Observability.Shared.OpenTelemetry
                 });
                 cfg.AddHttpClientInstrumentation(options =>                                           // Outgoing HTTP request trace
                 {
+                    // Elastic e yapılan isteklerin trace edilmesini engellemek için filtreleme yapıyoruz
+                    options.FilterHttpWebRequest = (request) =>
+                    {
+                        return !request.RequestUri.AbsoluteUri.Contains("9200", StringComparison.InvariantCulture);
+                    };
+
+
                     options.EnrichWithHttpRequestMessage = async (activity, request) =>
                     {
                         activity.SetTag("http.request.headers", request.Headers.ToString());

@@ -25,6 +25,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\LogingExample\Observability.Logging\Observability.Logging.csproj" />
     <ProjectReference Include="..\Observability.Shared\Observability.Shared.csproj" />
   </ItemGroup>
 

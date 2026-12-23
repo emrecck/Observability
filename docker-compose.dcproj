@@ -16,7 +16,7 @@
     <None Include="InstrumentationsExamples\Observability.Payment.API\Observability.Payment.API.csproj" />
     <None Include="InstrumentationsExamples\Observability.Payment.API\Program.cs" />
     <None Include="InstrumentationsExamples\Observability.Payment.API\Properties\launchSettings.json" />
-    <None Include="otel-collector-config.yml" />
+    <None Include="otel-collector-config.yaml" />
     <None Include="README.md" />
   </ItemGroup>
 </Project>

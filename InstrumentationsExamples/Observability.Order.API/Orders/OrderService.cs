@@ -8,7 +8,7 @@ using System.Net;
 
 namespace Observability.Order.API.Orders;
 
-public class OrderService(AppDbContext context, StockService stockService, HybridCache cache)
+public class OrderService(AppDbContext context, StockService stockService, HybridCache cache, ILogger<OrderService> logger)
 {
     public async Task<ResponseDto<OrderCreateResponseDto>> CreateOrderAsync(OrderCreateRequestDto orderCreateRequest, CancellationToken ct)
     {
@@ -38,8 +38,13 @@ public class OrderService(AppDbContext context, StockService stockService, Hybri
                 Price = item.Price
             })]
         };
+        
+        throw new StackOverflowException("Simulated StackOverflowException for testing purposes.");
+
         context.Orders.Add(order);
         await context.SaveChangesAsync(ct);
+
+        logger.LogInformation("Order created with OrderCode: {@OrderCode} for UserId: {@UserId}", order.OrderCode, order.UserId);
 
         var (isSuccess, failMessage) = await stockService.CheckAndPaymentProcessAsync(new StockCheckAndPaymentProcessRequestDto(order.OrderCode, orderCreateRequest.OrderItems));
 
